@@ -335,6 +335,67 @@ export async function registerRoutes(server: Server, app: Express): Promise<void
     }
   });
 
+  // ============ GEMINI AI ROUTES ============
+  app.post('/api/gemini/analyze-story', isAuthenticated, async (req, res) => {
+    try {
+      const { text, language } = req.body;
+      const { geminiService } = await import('./gemini');
+      const analysis = await geminiService.analyzeStory(text, language);
+      res.json(analysis);
+    } catch (error) {
+      console.error("Error analyzing story:", error);
+      res.status(500).json({ message: "Failed to analyze story" });
+    }
+  });
+
+  app.post('/api/gemini/generate-story', isAuthenticated, async (req, res) => {
+    try {
+      const { words, language, level, theme } = req.body;
+      const { geminiService } = await import('./gemini');
+      const story = await geminiService.generateStory({ words, language, level, theme });
+      res.json({ story });
+    } catch (error) {
+      console.error("Error generating story:", error);
+      res.status(500).json({ message: "Failed to generate story" });
+    }
+  });
+
+  app.post('/api/gemini/memorization-exercises', isAuthenticated, async (req, res) => {
+    try {
+      const { words } = req.body;
+      const { geminiService } = await import('./gemini');
+      const exercises = await geminiService.createMemorizationExercises(words);
+      res.json(exercises);
+    } catch (error) {
+      console.error("Error creating exercises:", error);
+      res.status(500).json({ message: "Failed to create memorization exercises" });
+    }
+  });
+
+  app.post('/api/gemini/improve-story', isAuthenticated, async (req, res) => {
+    try {
+      const { story, suggestions } = req.body;
+      const { geminiService } = await import('./gemini');
+      const improved = await geminiService.improveStory(story, suggestions);
+      res.json({ improvedStory: improved });
+    } catch (error) {
+      console.error("Error improving story:", error);
+      res.status(500).json({ message: "Failed to improve story" });
+    }
+  });
+
+  app.post('/api/gemini/explain-word', isAuthenticated, async (req, res) => {
+    try {
+      const { word, language } = req.body;
+      const { geminiService } = await import('./gemini');
+      const explanation = await geminiService.generateWordExplanation(word, language);
+      res.json({ explanation });
+    } catch (error) {
+      console.error("Error explaining word:", error);
+      res.status(500).json({ message: "Failed to explain word" });
+    }
+  });
+
   // ============ ADMIN ROUTES ============
   app.get('/api/admin/stats', isAuthenticated, isAdmin, async (req, res) => {
     try {

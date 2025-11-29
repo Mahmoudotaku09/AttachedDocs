@@ -27,6 +27,7 @@ import {
   Flame,
   Star,
   Shield,
+  BrainCircuit,
 } from "lucide-react";
 
 const menuItems = [
@@ -54,6 +55,11 @@ const menuItems = [
     title: "Achievements",
     icon: Trophy,
     path: "/achievements",
+  },
+  {
+    title: "AI Assistant",
+    icon: BrainCircuit,
+    path: "/ai-assistant",
   },
 ];
 
@@ -85,7 +91,7 @@ export function StudentSidebar() {
                 const isActive = item.path === "/"
                   ? location === "/"
                   : location.startsWith(item.path);
-                
+
                 return (
                   <SidebarMenuItem key={item.path}>
                     <Link href={item.path}>

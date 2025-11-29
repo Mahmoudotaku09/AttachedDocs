@@ -25,6 +25,7 @@ import AdminUsers from "@/pages/admin/AdminUsers";
 import AdminLessons from "@/pages/admin/AdminLessons";
 import AdminLessonEditor from "@/pages/admin/AdminLessonEditor";
 import AdminLanguages from "@/pages/admin/AdminLanguages";
+import AIAssistant from "@/pages/AIAssistant";
 
 function StudentRouter() {
   return (
@@ -35,6 +36,7 @@ function StudentRouter() {
       <Route path="/lesson/:id" component={LessonDetail} />
       <Route path="/progress" component={Progress} />
       <Route path="/achievements" component={Achievements} />
+      <Route path="/ai-assistant" component={AIAssistant} />
       <Route component={NotFound} />
     </Switch>
   );
