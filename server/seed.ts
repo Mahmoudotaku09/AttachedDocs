@@ -18,8 +18,187 @@ async function seed() {
   const insertedLanguages = await db.insert(languages).values(seedLanguages).onConflictDoNothing().returning();
   console.log(`Inserted ${insertedLanguages.length} languages`);
 
-  // Get Spanish language ID for sample lessons
+  // Get Spanish and English language IDs for sample lessons
   const [spanish] = await db.select().from(languages).where(eq(languages.code, "es"));
+  const [english] = await db.select().from(languages).where(eq(languages.code, "en"));
+  
+  if (english) {
+    // Seed lessons for English with short stories
+    const englishLessons = [
+      {
+        languageId: english.id,
+        title: "The Kind Stranger - A Short Story",
+        description: "قصة قصيرة: الغريب اللطيف - تعلم المفردات والقواعد من خلال القصة",
+        level: "A1",
+        orderIndex: 1,
+        estimatedMinutes: 20,
+        pointsReward: 30,
+        isPublished: true,
+      },
+      {
+        languageId: english.id,
+        title: "A Day at the Park",
+        description: "قصة قصيرة: يوم في الحديقة - مفردات الطبيعة والأنشطة اليومية",
+        level: "A1",
+        orderIndex: 2,
+        estimatedMinutes: 15,
+        pointsReward: 25,
+        isPublished: true,
+      },
+      {
+        languageId: english.id,
+        title: "The Lost Key",
+        description: "قصة قصيرة: المفتاح المفقود - تعلم كيفية وصف المواقف والأحداث",
+        level: "A2",
+        orderIndex: 3,
+        estimatedMinutes: 25,
+        pointsReward: 35,
+        isPublished: true,
+      },
+      {
+        languageId: english.id,
+        title: "Making New Friends",
+        description: "قصة قصيرة: تكوين صداقات جديدة - محادثات اجتماعية وتعبيرات شائعة",
+        level: "A2",
+        orderIndex: 4,
+        estimatedMinutes: 20,
+        pointsReward: 30,
+        isPublished: true,
+      },
+      {
+        languageId: english.id,
+        title: "The Coffee Shop Mystery",
+        description: "قصة قصيرة: لغز المقهى - قصة تشويقية بسيطة لتطوير مهارات القراءة",
+        level: "B1",
+        orderIndex: 5,
+        estimatedMinutes: 30,
+        pointsReward: 40,
+        isPublished: true,
+      },
+    ];
+
+    const insertedEnglishLessons = await db.insert(lessons).values(englishLessons).returning();
+    console.log(`✓ Created ${insertedEnglishLessons.length} English lessons`);
+
+    // Add content for "The Kind Stranger" story
+    if (insertedEnglishLessons[0]) {
+      const storyContent = [
+        {
+          lessonId: insertedEnglishLessons[0].id,
+          contentType: "text",
+          orderIndex: 1,
+          title: "The Story - القصة",
+          content: `One sunny morning, Sarah walked to the market. She wanted to buy fresh vegetables.
+الترجمة: في صباح مشمس، مشت سارة إلى السوق. أرادت شراء خضروات طازجة.
+
+At the market, Sarah saw an old man. He looked confused.
+الترجمة: في السوق، رأت سارة رجلاً عجوزاً. بدا مرتبكاً.
+
+"Can I help you?" Sarah asked kindly.
+الترجمة: "هل يمكنني مساعدتك؟" سألت سارة بلطف.
+
+"I lost my wallet," the old man said sadly.
+الترجمة: "لقد فقدت محفظتي،" قال الرجل العجوز بحزن.
+
+Sarah helped him search. They found the wallet under a vegetable stand.
+الترجمة: ساعدته سارة في البحث. وجدوا المحفظة تحت كشك الخضروات.
+
+"Thank you so much!" the old man smiled happily.
+الترجمة: "شكراً جزيلاً!" ابتسم الرجل العجوز بسعادة.`,
+        },
+        {
+          lessonId: insertedEnglishLessons[0].id,
+          contentType: "text",
+          orderIndex: 2,
+          title: "Key Vocabulary - المفردات الأساسية",
+          content: `sunny - مشمس
+morning - صباح
+market - سوق
+fresh - طازج
+vegetables - خضروات
+old - عجوز/قديم
+confused - مرتبك
+help - مساعدة
+kindly - بلطف
+lost - فقد/ضائع
+wallet - محفظة
+sadly - بحزن
+search - يبحث
+found - وجد
+under - تحت
+stand - كشك/موقف
+thank you - شكراً
+smiled - ابتسم
+happily - بسعادة`,
+        },
+        {
+          lessonId: insertedEnglishLessons[0].id,
+          contentType: "text",
+          orderIndex: 3,
+          title: "Grammar Focus - التركيز النحوي",
+          content: `Past Simple Tense - الماضي البسيط:
+- walked (مشت)
+- wanted (أرادت)
+- saw (رأت)
+- looked (بدا)
+- asked (سألت)
+- said (قال)
+- helped (ساعد)
+- found (وجد)
+
+Modal Verb "Can" - فعل الاستطاعة:
+- Can I help you? (هل يمكنني مساعدتك؟)
+
+Adjectives - الصفات:
+- sunny (مشمس)
+- fresh (طازج)
+- old (عجوز)
+- confused (مرتبك)
+- sad (حزين)
+- happy (سعيد)`,
+        },
+      ];
+
+      await db.insert(lessonContent).values(storyContent);
+
+      // Add exercises for the story
+      const storyExercises = [
+        {
+          lessonId: insertedEnglishLessons[0].id,
+          type: "multiple_choice",
+          question: "Where did Sarah go? - إلى أين ذهبت سارة؟",
+          options: ["To the market - إلى السوق", "To school - إلى المدرسة", "To home - إلى المنزل", "To work - إلى العمل"],
+          correctAnswer: "To the market - إلى السوق",
+          explanation: "Sarah walked to the market to buy fresh vegetables. - مشت سارة إلى السوق لشراء خضروات طازجة.",
+          points: 10,
+          orderIndex: 1,
+        },
+        {
+          lessonId: insertedEnglishLessons[0].id,
+          type: "multiple_choice",
+          question: "What did the old man lose? - ماذا فقد الرجل العجوز؟",
+          options: ["His wallet - محفظته", "His keys - مفاتيحه", "His phone - هاتفه", "His bag - حقيبته"],
+          correctAnswer: "His wallet - محفظته",
+          explanation: "The old man lost his wallet. - فقد الرجل العجوز محفظته.",
+          points: 10,
+          orderIndex: 2,
+        },
+        {
+          lessonId: insertedEnglishLessons[0].id,
+          type: "multiple_choice",
+          question: "How did Sarah help? - كيف ساعدت سارة؟",
+          options: ["She helped him search - ساعدته في البحث", "She gave him money - أعطته مالاً", "She called police - اتصلت بالشرطة", "She did nothing - لم تفعل شيئاً"],
+          correctAnswer: "She helped him search - ساعدته في البحث",
+          explanation: "Sarah helped the old man search for his wallet. - ساعدت سارة الرجل العجوز في البحث عن محفظته.",
+          points: 10,
+          orderIndex: 3,
+        },
+      ];
+
+      await db.insert(exercises).values(storyExercises);
+      console.log(`✓ Added content and exercises for "The Kind Stranger" story`);
+    }
+  }
   
   if (spanish) {
     // Seed lessons for Spanish
