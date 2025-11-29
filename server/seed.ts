@@ -198,6 +198,158 @@ Adjectives - الصفات:
       await db.insert(exercises).values(storyExercises);
       console.log(`✓ Added content and exercises for "The Kind Stranger" story`);
     }
+
+    // Add exercises for "A Day at the Park" lesson
+    if (insertedEnglishLessons[1]) {
+      const parkExercises = [
+        {
+          lessonId: insertedEnglishLessons[1].id,
+          type: "multiple_choice",
+          question: "What does 'park' mean? - ماذا تعني كلمة park؟",
+          options: ["حديقة", "مدرسة", "بيت", "مطعم"],
+          correctAnswer: "حديقة",
+          explanation: "Park means حديقة in Arabic.",
+          points: 10,
+          orderIndex: 1,
+        },
+        {
+          lessonId: insertedEnglishLessons[1].id,
+          type: "multiple_choice",
+          question: "Which word means 'tree'? - أي كلمة تعني شجرة؟",
+          options: ["Flower", "Tree", "Grass", "Stone"],
+          correctAnswer: "Tree",
+          explanation: "Tree means شجرة in Arabic.",
+          points: 10,
+          orderIndex: 2,
+        },
+        {
+          lessonId: insertedEnglishLessons[1].id,
+          type: "fill_blank",
+          question: "Complete: I like to ___ in the park. أحب أن ___ في الحديقة",
+          options: ["play - ألعب", "sleep - أنام", "eat - آكل", "study - أذاكر"],
+          correctAnswer: "play - ألعب",
+          explanation: "We usually play in the park. عادة نلعب في الحديقة.",
+          points: 15,
+          orderIndex: 3,
+        },
+      ];
+      await db.insert(exercises).values(parkExercises);
+      console.log(`✓ Added exercises for "A Day at the Park"`);
+    }
+
+    // Add exercises for "The Lost Key" lesson
+    if (insertedEnglishLessons[2]) {
+      const keyExercises = [
+        {
+          lessonId: insertedEnglishLessons[2].id,
+          type: "multiple_choice",
+          question: "What is the past tense of 'find'? - ما الماضي من find؟",
+          options: ["Found - وجد", "Finded", "Finding", "Finds"],
+          correctAnswer: "Found - وجد",
+          explanation: "The past tense of 'find' is 'found'.",
+          points: 10,
+          orderIndex: 1,
+        },
+        {
+          lessonId: insertedEnglishLessons[2].id,
+          type: "multiple_choice",
+          question: "Where did you ___ your key? أين ___ مفتاحك؟",
+          options: ["lose - تفقد", "lost - فقدت", "losing", "loses"],
+          correctAnswer: "lose - تفقد",
+          explanation: "Use 'lose' after 'did' for past questions.",
+          points: 10,
+          orderIndex: 2,
+        },
+        {
+          lessonId: insertedEnglishLessons[2].id,
+          type: "fill_blank",
+          question: "I ___ my keys yesterday. ___ مفاتيحي بالأمس",
+          options: ["lost - فقدت", "lose", "losing", "will lose"],
+          correctAnswer: "lost - فقدت",
+          explanation: "Use 'lost' for past events. نستخدم lost للأحداث الماضية.",
+          points: 15,
+          orderIndex: 3,
+        },
+      ];
+      await db.insert(exercises).values(keyExercises);
+      console.log(`✓ Added exercises for "The Lost Key"`);
+    }
+
+    // Add exercises for "Making New Friends" lesson
+    if (insertedEnglishLessons[3]) {
+      const friendsExercises = [
+        {
+          lessonId: insertedEnglishLessons[3].id,
+          type: "multiple_choice",
+          question: "How do you greet a new friend? كيف تحيي صديق جديد؟",
+          options: ["Nice to meet you - تشرفت بمعرفتك", "Goodbye", "See you later", "Good night"],
+          correctAnswer: "Nice to meet you - تشرفت بمعرفتك",
+          explanation: "'Nice to meet you' is the proper greeting for new friends.",
+          points: 10,
+          orderIndex: 1,
+        },
+        {
+          lessonId: insertedEnglishLessons[3].id,
+          type: "multiple_choice",
+          question: "What's your name? means: ما معنى What's your name؟",
+          options: ["ما اسمك؟", "كم عمرك؟", "أين تعيش؟", "ماذا تعمل؟"],
+          correctAnswer: "ما اسمك؟",
+          explanation: "What's your name? means ما اسمك؟",
+          points: 10,
+          orderIndex: 2,
+        },
+        {
+          lessonId: insertedEnglishLessons[3].id,
+          type: "fill_blank",
+          question: "My name ___ Sara. اسمي ___ سارة",
+          options: ["is - هو", "am", "are", "be"],
+          correctAnswer: "is - هو",
+          explanation: "Use 'is' with 'name' or third person.",
+          points: 15,
+          orderIndex: 3,
+        },
+      ];
+      await db.insert(exercises).values(friendsExercises);
+      console.log(`✓ Added exercises for "Making New Friends"`);
+    }
+
+    // Add exercises for "The Coffee Shop Mystery" lesson
+    if (insertedEnglishLessons[4]) {
+      const mysteryExercises = [
+        {
+          lessonId: insertedEnglishLessons[4].id,
+          type: "multiple_choice",
+          question: "What does 'mystery' mean? - ماذا تعني mystery؟",
+          options: ["لغز", "قصة", "مقهى", "كتاب"],
+          correctAnswer: "لغز",
+          explanation: "Mystery means لغز (puzzle or enigma).",
+          points: 10,
+          orderIndex: 1,
+        },
+        {
+          lessonId: insertedEnglishLessons[4].id,
+          type: "multiple_choice",
+          question: "I ___ coffee every morning. أنا ___ القهوة كل صباح",
+          options: ["drink - أشرب", "drinks", "drinking", "drank"],
+          correctAnswer: "drink - أشرب",
+          explanation: "Use 'drink' with 'I' in present simple.",
+          points: 10,
+          orderIndex: 2,
+        },
+        {
+          lessonId: insertedEnglishLessons[4].id,
+          type: "fill_blank",
+          question: "She ___ at the coffee shop yesterday. هي ___ في المقهى بالأمس",
+          options: ["was - كانت", "is", "were", "am"],
+          correctAnswer: "was - كانت",
+          explanation: "Use 'was' with 'she' for past tense.",
+          points: 15,
+          orderIndex: 3,
+        },
+      ];
+      await db.insert(exercises).values(mysteryExercises);
+      console.log(`✓ Added exercises for "The Coffee Shop Mystery"`);
+    }
   }
   
   if (spanish) {
